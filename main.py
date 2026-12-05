@@ -13,6 +13,7 @@ ensure_dependencies()  # must run before importing third-party packages below
 
 from textual import work
 from textual.app import App, ComposeResult
+from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Button, ContentSwitcher, Footer, Header, Input, Label, Log, Tree
 
@@ -38,6 +39,8 @@ class Bluekit(App):
         ("r", "run", "Run"),
         ("c", "cancel", "Cancel"),
         ("q", "quit", "Quit"),
+        # priority so it quits even while the input field is focused
+        Binding("ctrl+c", "quit", "Quit", show=False, priority=True),
     ]
 
     def __init__(self):
