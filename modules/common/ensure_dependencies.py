@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 # variables
-required_packages = ["questionary"]  # packages the menu needs before it can start
+required_packages = ["textual"]  # packages the TUI needs before it can start
 venv_dir = Path(__file__).resolve().parents[2] / ".venv"  # bluekit/.venv
 venv_python = venv_dir / "bin" / "python"
 
